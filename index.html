@@ -35,7 +35,7 @@ h1{margin:0;font-size:1.6rem;font-weight:800}
 #totop.show{display:block}
 .ctx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 0;font-size:1.25rem;font-weight:800;color:#1e1b4b}
 .ctxt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;flex:1 1 auto}
-.ctx .view{flex:0 0 auto;align-self:center}
+.ctx .view{flex:0 0 auto;align-self:center}.ctx .kt-acct{flex:0 0 auto;align-self:center}
 .ctx .cn{font-size:.95rem;font-weight:500;color:var(--muted)}
 .tabsep{width:1px;align-self:stretch;background:#cfd3e3;margin:2px 4px}
 .tab.aux{border-style:dashed;background:#fbfbfe}
@@ -208,7 +208,7 @@ background:linear-gradient(120deg,#fff3c4,#ffe0ef 55%,#dff1ff);border:2px solid 
   <div class="tabs" id="tabs"></div>
   <div class="tabs sub" id="subtabs"></div>
   <div class="ctx"><span id="ctx" class="ctxt"></span>
-    <span class="view" role="group" aria-label="תצוגה"><button data-view="grid">▦ כרטיסים</button><button data-view="list">☰ רשימה</button></span></div>
+    <span class="kt-acct"></span><span class="view" role="group" aria-label="תצוגה"><button data-view="grid">▦ כרטיסים</button><button data-view="list">☰ רשימה</button></span></div>
   <main id="main"><nav class="sidx" aria-label="נושאים"><p>2,564 חומרי לימוד ב-13 נושאים. <a href="t/index.html">רשימת כל הנושאים</a> · לכל נושא דף משלו:</p><ul><li><a href="t/general.html">כללי · תוכניות לימודים, מושגי יסוד והלכה יומית</a> (257)</li><li><a href="t/boker.html">השכמת הבוקר ונטילת ידיים</a> (115)</li><li><a href="t/tzitzit.html">ציצית</a> (68)</li><li><a href="t/tefillin.html">תפילין ומזוזה</a> (117)</li><li><a href="t/tefila.html">תפילה ובית הכנסת</a> (216)</li><li><a href="t/brachot.html">ברכות וברכת המזון</a> (414)</li><li><a href="t/shabbat.html">שבת ויום טוב</a> (460)</li><li><a href="t/kashrut.html">כשרות</a> (250)</li><li><a href="t/aretz.html">מצוות התלויות בארץ</a> (120)</li><li><a href="t/horim.html">כיבוד הורים ומורים</a> (121)</li><li><a href="t/lashon.html">שמירת הלשון</a> (84)</li><li><a href="t/tzedaka.html">צדקה וגמילות חסדים</a> (87)</li><li><a href="t/chesed.html">בין אדם לחברו</a> (255)</li></ul></nav></main>
 </div>
 
@@ -496,6 +496,8 @@ document.getElementById("src").addEventListener("change", e => { state.src = e.t
 document.getElementById("grade").addEventListener("change", e => { state.grade = e.target.value; render(); });
 document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 window.addEventListener("ratings-ready", () => D && render());
+// my lists came from another device (lists.js, the user 9.12.2026): read them again
+window.addEventListener("kt-lists-changed", () => { if (!D) return; FAV = new Set(load("fav", [])); MINE = load("mine", {}); render(); });
 function setView(v) {
   document.getElementById("main").classList.toggle("grid", v === "grid");
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
@@ -628,5 +630,6 @@ window.__ratingsApi = {fetchRatings, submitRating, ratingsCache};
 getDocs(collection(db, "ratings")).then(s => s.forEach(d => ratingsCache.set(d.id, d.data()))).catch(e => console.error("ratings failed", e))
   .then(() => window.dispatchEvent(new Event("ratings-ready")));
 </script>
+<script type="module" src="https://www.kol-toda.co.il/lists/lists.js"></script>
 </body>
 </html>
