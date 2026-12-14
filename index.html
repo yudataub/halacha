@@ -186,14 +186,108 @@ main{padding:8px 16px 60px}
   <div class="sub" id="sub">2,564 חומרים לפי נושאים • בוחרים נושא, ואז מה צריך לשיעור</div>
 </div></header>
 
-<div class="wrap"><div style="margin:14px 0 4px;padding:14px 18px;border-radius:16px;
-background:linear-gradient(120deg,#fff3c4,#ffe0ef 55%,#dff1ff);border:2px solid #f6c453;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">
-<b style="font-size:1.08rem">🆕 חדש – הלכה לילדים, על פי פניני הלכה:</b>
-<a href="https://www.kol-toda.co.il/halacha-quiz/" style="font-weight:700">🎯 חידוני הלכה בשלוש רמות</a>
-<a href="https://www.kol-toda.co.il/halacha-quiz/learn/" style="font-weight:700">📖 לומדים הלכה – מנוקד ומאויר</a>
-<a href="https://www.kol-toda.co.il/halacha-quiz/learn/sefer/" style="font-weight:700">📚 ספרי פניני הלכה המלאים</a>
-<a href="https://www.kol-toda.co.il/halacha/tevet-tashpaz.html" style="font-weight:700">🗓️ מה לומדים בהלכה בטבת תשפ״ז – כיתות ב׳–ו׳</a>
-<span style="opacity:.8;font-size:.92rem">לכיתות ג׳–ו׳, לאשכנזים ולספרדים, בחינם</span></div></div>
+<!-- halacha entry page (user, 14.12.2026): "first an understanding that we have several sections, then picture cards of
+     the topics only – nothing more on this page; everything else is a click away". build_halacha.py puts this block
+     before the catalog's tools (HQ_TOP). Without a #tab in the address the page shows ONLY this block; a topic card opens
+     the regular catalog on that tab, and old links (halacha/#shabbat) open the catalog directly as before. -->
+<script>if (!location.hash.slice(1)) document.documentElement.classList.add("hl-home");</script>
+<style>
+#hlhome{display:none;padding-inline:14px;box-sizing:border-box}
+.hl-home #title,.hl-home header .sub:not(#hlsub){display:none}
+#hlsub{display:none}.hl-home #hlsub{display:block}
+#hltitle{display:none}.hl-home #hltitle{display:block}
+.hl-home #hlhome{display:block}
+.hl-home .tools,.hl-home .botbox,.hl-home #tabs,.hl-home #subtabs,.hl-home .ctx,.hl-home #main,.hl-home #hlback,.hl-home #sub{display:none!important}
+#hlhome h2{font-size:1.35rem;margin:22px 0 12px;display:flex;align-items:center;gap:8px}
+#hlhome h2 small{font-size:.9rem;font-weight:400;opacity:.75}
+.hlsec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.hlsec{grid-template-columns:1fr 1fr}}
+.hlsec a{display:flex;gap:14px;align-items:center;padding:18px 18px;border-radius:18px;text-decoration:none;color:#1f2937;
+  background:var(--b);border:2px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s}
+.hlsec a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.hlsec .em{font-size:44px;line-height:1;flex:none}
+.hlsec b{display:block;font-size:1.13rem;color:var(--c);margin-bottom:3px}
+.hlsec span span{font-size:.92rem;opacity:.85;line-height:1.35}
+.hltop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:26px}
+.hltop a{display:block;border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;color:#1f2937;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);border:1px solid #e5e7eb;transition:transform .15s,box-shadow .15s}
+.hltop a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.hltop img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#f3f4f6}
+.hltop div{padding:10px 12px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hltop b{font-size:1.04rem}
+.hltop i{font-style:normal;font-size:.8rem;background:#eef2ff;color:#4338ca;border-radius:99px;padding:2px 9px;white-space:nowrap}
+#hlback{margin:12px 0 0}
+#hlback a{display:inline-block;font-weight:700;text-decoration:none;background:#eef2ff;color:#3730a3;border-radius:99px;padding:7px 16px}
+details.cat[data-cat=hq]:not(.hlall) .rows>:nth-child(n+6){display:none}
+details.cat[data-cat=hq]:not(.hlall)>.more{display:none}
+.hlmore{display:block;margin:4px auto 14px;font:inherit;font-weight:700;cursor:pointer;border:2px solid #7c3aed;color:#6d28d9;background:#f5f3ff;border-radius:99px;padding:7px 18px}
+@media (max-width:640px){.hltop{grid-template-columns:1fr 1fr;gap:10px}.hltop b{font-size:.92rem}.hltop div{flex-direction:column;align-items:flex-start}
+  .hlsec{gap:10px}.hlsec a{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.hlsec .em{font-size:32px}.hlsec b{font-size:1rem}.hlsec span span{display:none}}
+</style>
+<div class="wrap" id="hlhome">
+  <h2>🗂️ מה יש במדור ההלכה</h2>
+  <div class="hlsec">
+    <a href="https://www.kol-toda.co.il/halacha-quiz/" style="--c:#7c3aed;--b:#f5f3ff"><span class="em">🎯</span><span><b>חידוני הלכה בשלוש רמות</b><span>על פי פניני הלכה: תפילה, ברכות, שבת, כשרות ובין אדם לחברו</span></span></a>
+    <a href="https://www.kol-toda.co.il/mekor-haim-quiz/" style="--c:#0f766e;--b:#ecfdf5"><span class="em">📜</span><span><b>חידוני מקור חיים</b><span>קיצור שולחן ערוך לתלמידים – כל תשעת השערים, ומושגים לכל פרק</span></span></a>
+    <a href="https://www.kol-toda.co.il/games-all/#halacha" style="--c:#be123c;--b:#fff1f2"><span class="em">🎲</span><span><b>משחקי הלכה</b><span>משחקי קובייה, "לא יצא, מצווה או הידור?" ועוד משחקים מכל האתר</span></span></a>
+    <a href="https://www.kol-toda.co.il/presentations/#halacha" style="--c:#c2410c;--b:#fff7ed"><span class="em">🎬</span><span><b>מצגות הלכה</b><span>כל מצגות ההלכה שבאתר, לפי נושאים</span></span></a>
+    <a href="https://www.kol-toda.co.il/halacha-quiz/learn/" style="--c:#1d4ed8;--b:#eff6ff"><span class="em">📖</span><span><b>לומדים הלכה</b><span>כל ההלכות לילדים – מנוקד ומאויר, וספרי פניני הלכה המלאים</span></span></a>
+    <a href="https://www.kol-toda.co.il/halacha/tevet-tashpaz.html" style="--c:#a16207;--b:#fefce8"><span class="em">🗓️</span><span><b>מה לומדים החודש</b><span>טבת תשפ״ז – מה לומדים בהלכה בכיתות ב׳–ו׳, עם קישורים</span></span></a>
+  </div>
+  <h2>📚 חומרים למורים לפי נושא <small>– מערכי שיעור, דפי עבודה, מבחנים, מצגות וחידונים</small></h2>
+  <div class="hltop">
+    <a href="#boker" data-k="boker"><img src="img/topics/boker.webp" alt="" loading="lazy"><div><b>השכמת הבוקר ונטילת ידיים</b><i></i></div></a>
+    <a href="#tzitzit" data-k="tzitzit"><img src="img/topics/tzitzit.webp" alt="" loading="lazy"><div><b>ציצית</b><i></i></div></a>
+    <a href="#tefillin" data-k="tefillin"><img src="img/topics/tefillin.webp" alt="" loading="lazy"><div><b>תפילין ומזוזה</b><i></i></div></a>
+    <a href="#tefila" data-k="tefila"><img src="img/topics/tefila.webp" alt="" loading="lazy"><div><b>תפילה ובית הכנסת</b><i></i></div></a>
+    <a href="#brachot" data-k="brachot"><img src="img/topics/brachot.webp" alt="" loading="lazy"><div><b>ברכות וברכת המזון</b><i></i></div></a>
+    <a href="#shabbat" data-k="shabbat"><img src="img/topics/shabbat.webp" alt="" loading="lazy"><div><b>שבת</b><i></i></div></a>
+    <a href="#kashrut" data-k="kashrut"><img src="img/topics/kashrut.webp" alt="" loading="lazy"><div><b>כשרות</b><i></i></div></a>
+    <a href="#aretz" data-k="aretz"><img src="img/topics/aretz.webp" alt="" loading="lazy"><div><b>מצוות התלויות בארץ</b><i></i></div></a>
+    <a href="#horim" data-k="horim"><img src="img/topics/horim.webp" alt="" loading="lazy"><div><b>כיבוד הורים ומורים</b><i></i></div></a>
+    <a href="#lashon" data-k="lashon"><img src="img/topics/lashon.webp" alt="" loading="lazy"><div><b>שמירת הלשון</b><i></i></div></a>
+    <a href="#tzedaka" data-k="tzedaka"><img src="img/topics/tzedaka.webp" alt="" loading="lazy"><div><b>צדקה וגמילות חסדים</b><i></i></div></a>
+    <a href="#chesed" data-k="chesed"><img src="img/topics/chesed.webp" alt="" loading="lazy"><div><b>בין אדם לחברו</b><i></i></div></a>
+    <a href="#general" data-k="general"><img src="img/topics/general.webp" alt="" loading="lazy"><div><b>כללי: תוכניות לימודים ומושגי יסוד</b><i></i></div></a>
+  </div>
+</div>
+<div class="wrap" id="hlback"><a href="./">→ לדף הכניסה של ההלכה: כל המדורים והנושאים</a></div>
+<script>
+(function () {
+  const H = document.documentElement;
+  // the header on the entry page: the section's name, not "materials catalog"
+  const hw = document.querySelector("header .wrap");
+  if (hw) hw.querySelector("#title").insertAdjacentHTML("beforebegin", '<h1 id="hltitle">⚖️ הלכה – הקול החמישי</h1><div class="sub" id="hlsub" style="font-weight:700">חידונים, משחקים, מצגות וחומרים למורים – הכול בחינם</div>');
+  // counts on the topic cards (the engine fetches the same data.json – it comes from the cache)
+  fetch("data.json").then(r => r.json()).then(d => {
+    const n = {}; (d.items || []).forEach(i => n[i.tab] = (n[i.tab] || 0) + 1);
+    document.querySelectorAll("#hlhome .hltop a").forEach(a => { const c = n[a.dataset.k]; if (c) a.querySelector("i").textContent = c.toLocaleString("he") + " חומרים"; });
+  }).catch(() => {});
+  function open(k) {
+    H.classList.remove("hl-home");
+    if (typeof setTab === "function" && typeof D !== "undefined" && D) setTab(k);
+    else { location.hash = k; location.reload(); }
+    window.scrollTo({top: 0});
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest("#hlhome .hltop a");
+    if (t) { e.preventDefault(); open(t.dataset.k); return; }
+    if (e.target.closest("#hlback a")) { e.preventDefault(); history.replaceState(null, "", location.pathname); H.classList.add("hl-home"); window.scrollTo({top: 0}); return; }
+    const b = e.target.closest(".hlmore");
+    if (b) { b.closest("details").classList.add("hlall"); b.remove(); }
+  });
+  window.addEventListener("hashchange", () => { if (location.hash.slice(1)) { const k = decodeURIComponent(location.hash.slice(1)).split("&")[0]; if (H.classList.contains("hl-home")) open(k); } else H.classList.add("hl-home"); });
+  // the quizzes in a topic: one row, then a button for the rest (user, 14.12.2026: "1-2 rows, not a million quizzes first")
+  function hqRows() {
+    document.querySelectorAll('details.cat[data-cat=hq]:not(.hlall)').forEach(d => {
+      const n = +(d.querySelector(".cnt") || {}).textContent || 0;
+      if (n > 5 && !d.querySelector(".hlmore")) d.insertAdjacentHTML("beforeend", `<button class="hlmore">עוד ${n - 5} חידונים בנושא הזה ←</button>`);
+    });
+  }
+  const go = () => { const m = document.getElementById("main"); if (!m) return setTimeout(go, 200); new MutationObserver(hqRows).observe(m, {childList: true, subtree: true}); hqRows(); };
+  go();
+})();
+</script>
 <div class="tools"><div class="wrap">
   <div class="search">
     <input id="q" type="search" placeholder="חיפוש בכל הפרשות – למשל: מרגלים, תפזורת, מבחן…" autocomplete="off">
